@@ -42,11 +42,8 @@ export default function Footer({ onOpenDownload }) {
           {/* Brand column */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-xl bg-baa-terracotta flex items-center justify-center shadow-lg">
-                <span className="font-serif text-white font-bold text-sm italic">B</span>
-              </div>
               <span className="font-sans font-bold text-baa-cream text-lg tracking-tight">
-                Baarasobe
+                Baarasobè
               </span>
             </div>
 

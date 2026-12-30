@@ -114,3 +114,495 @@ html {
   transform: translateY(-1px);
 }
 
+/* ─── Fil conducteur / expérience cinématographique ────────────────── */
+.thread-journey {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #24130b;
+  color: #f6efe2;
+}
+
+.journey-scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cinematic-canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  opacity: 0.82;
+}
+
+.cinematic-hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 76% 45%, rgb(168 90 50 / 28%), transparent 37%),
+    radial-gradient(ellipse at 14% 82%, rgb(88 40 24 / 72%), transparent 42%),
+    #24130b;
+}
+
+.cinematic-hero::before,
+.journey-finale::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: linear-gradient(rgb(245 222 183 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(245 222 183 / 3%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: '';
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
+  pointer-events: none;
+}
+
+.cinematic-hero__shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #24130b 0%, rgb(36 19 11 / 94%) 36%, rgb(36 19 11 / 22%) 100%),
+    linear-gradient(0deg, rgb(36 19 11 / 45%), transparent 45%);
+  pointer-events: none;
+}
+
+.cinematic-hero__content {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 3rem, 1320px);
+  margin: 0 auto;
+  padding: 9rem 0 7rem;
+}
+
+.cinematic-eyebrow,
+.journey-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #dc9051;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.cinematic-eyebrow {
+  margin: 0 0 1.5rem;
+}
+
+.cinematic-hero h1 {
+  max-width: 880px;
+  margin: 0;
+  color: #f6efe2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.7rem, 4.5vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.83;
+}
+
+.cinematic-hero h1 em {
+  display: block;
+  margin-top: 0.16em;
+  color: #dc9051;
+  font-weight: 500;
+}
+
+.cinematic-hero h1 span {
+  display: block;
+}
+
+.cinematic-hero__intro {
+  max-width: 560px;
+  margin: 2rem 0 0;
+  color: rgb(246 239 226 / 78%);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.cinematic-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.85rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:focus-visible,
+.cinematic-hero__download:focus-visible,
+.cinematic-hero__scroll:focus-visible,
+.journey-finale__top:focus-visible {
+  outline: 2px solid #f5deb7;
+  outline-offset: 4px;
+}
+
+.button--copper {
+  background: #a85a32;
+  color: #fff9f0;
+}
+
+.button--copper:hover {
+  background: #dc9051;
+  color: #24130b;
+}
+
+.button--outline {
+  border-color: rgb(245 222 183 / 35%);
+  background: rgb(36 19 11 / 42%);
+  color: #f6efe2;
+}
+
+.button--outline:hover {
+  border-color: #f5deb7;
+  background: rgb(245 222 183 / 10%);
+}
+
+.cinematic-hero__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  border: 0;
+  background: transparent;
+  color: rgb(246 239 226 / 68%);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  transition: color 180ms ease;
+}
+
+.cinematic-hero__download:hover {
+  color: #f5deb7;
+}
+
+.cinematic-hero__scroll {
+  position: absolute;
+  z-index: 2;
+  right: max(1.5rem, calc((100vw - 1320px) / 2));
+  bottom: 2.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(246 239 226 / 55%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+}
+
+.cinematic-hero__edition {
+  position: absolute;
+  z-index: 2;
+  bottom: 2.25rem;
+  left: max(1.5rem, calc((100vw - 1320px) / 2));
+  margin: 0;
+  color: rgb(246 239 226 / 35%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+}
+
+.journey-act {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 94vh;
+  min-height: 94svh;
+  align-items: center;
+  padding: 6rem max(1.5rem, calc((100vw - 1320px) / 2));
+  background: linear-gradient(90deg, rgb(36 19 11 / 94%), rgb(36 19 11 / 72%));
+}
+
+.journey-act:nth-of-type(odd) {
+  background: linear-gradient(90deg, rgb(36 19 11 / 79%), rgb(36 19 11 / 94%));
+}
+
+.journey-act__inner {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.72fr);
+  align-items: center;
+  gap: clamp(3rem, 9vw, 9rem);
+  margin: 0 auto;
+}
+
+.journey-act--right .journey-act__copy {
+  order: 2;
+}
+
+.journey-act--right .journey-screen {
+  order: 1;
+}
+
+.journey-act__copy {
+  max-width: 620px;
+}
+
+.journey-kicker {
+  margin: 0 0 1.7rem;
+}
+
+.journey-kicker span:first-child {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(220 144 81 / 45%);
+  border-radius: 50%;
+  color: #f5deb7;
+  letter-spacing: 0;
+}
+
+.journey-act h2,
+.journey-finale h2 {
+  margin: 0;
+  color: #f6efe2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.7rem, 5.3vw, 5.3rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.journey-act__text {
+  max-width: 440px;
+  margin: 1.5rem 0 0;
+  color: rgb(246 239 226 / 72%);
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.journey-act__note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  color: #dc9051;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.journey-screen {
+  width: min(100%, 335px);
+  margin: 0 auto;
+}
+
+.journey-screen__frame {
+  overflow: hidden;
+  border: 1px solid rgb(245 222 183 / 42%);
+  border-radius: 2rem;
+  background: #f6efe2;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 35%), 0 0 4rem rgb(168 90 50 / 12%);
+  transform: perspective(1100px) rotateY(-4deg) rotateX(1.5deg);
+}
+
+.journey-act--right .journey-screen__frame {
+  transform: perspective(1100px) rotateY(4deg) rotateX(1.5deg);
+}
+
+.journey-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.journey-screen figcaption {
+  margin-top: 0.9rem;
+  color: rgb(246 239 226 / 45%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.journey-finale {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 92vh;
+  min-height: 92svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 6rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(168 90 50 / 32%), transparent 54%),
+    #24130b;
+  text-align: center;
+}
+
+.journey-finale__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 780px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.journey-finale__wordmark {
+  margin: 1.2rem 0 1rem;
+  color: #dc9051;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.journey-finale__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+  color: rgb(246 239 226 / 56%);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .cinematic-canvas {
+    height: 100svh;
+    opacity: 0.58;
+  }
+
+  .cinematic-hero {
+    min-height: 92svh;
+    align-items: flex-end;
+    background:
+      radial-gradient(ellipse at 70% 22%, rgb(168 90 50 / 35%), transparent 40%),
+      #24130b;
+  }
+
+  .cinematic-hero__shade {
+    background: linear-gradient(0deg, #24130b 0%, rgb(36 19 11 / 88%) 48%, rgb(36 19 11 / 16%) 100%);
+  }
+
+  .cinematic-hero__content {
+    width: min(100% - 2.5rem, 560px);
+    padding: 8rem 0 7.5rem;
+  }
+
+  .cinematic-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3.45rem, 14vw, 5.4rem);
+    line-height: 0.88;
+  }
+
+  .cinematic-hero__intro {
+    margin-top: 1.4rem;
+    font-size: 0.93rem;
+  }
+
+  .cinematic-hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cinematic-hero__actions .button {
+    width: 100%;
+  }
+
+  .cinematic-hero__scroll {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+
+  .cinematic-hero__edition {
+    bottom: 1.25rem;
+    left: 1.25rem;
+    max-width: 65%;
+    font-size: 0.49rem;
+  }
+
+  .journey-act {
+    min-height: auto;
+    padding: 5.5rem 1.4rem;
+    background: rgb(36 19 11 / 88%);
+  }
+
+  .journey-act__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .journey-act--right .journey-act__copy,
+  .journey-act--right .journey-screen {
+    order: initial;
+  }
+
+  .journey-act h2,
+  .journey-finale h2 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .journey-act__text {
+    font-size: 0.93rem;
+  }
+
+  .journey-screen {
+    width: min(76%, 290px);
+  }
+
+  .journey-screen__frame,
+  .journey-act--right .journey-screen__frame {
+    border-radius: 1.45rem;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .cinematic-canvas {
+    opacity: 0.35;
+  }
+}
+

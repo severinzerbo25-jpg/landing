@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger)
 /* ─── CARD 1: Mixer — Client Cards Cycling ────────────────────────── */
 function ClientMixerCard() {
   const [clients] = useState([
-    { name: 'KOUAME', phone: '+225 07 48 92 11', cmd: '2 confections', mesure: '12 mesures', status: 'Prêt',       statusColor: 'bg-green-100 text-green-700' },
-    { name: 'ALI',    phone: '+226 70 23 45 67', cmd: '1 commande',   mesure: 'Taille basse', status: 'En atelier', statusColor: 'bg-amber-100 text-amber-700' },
-    { name: 'ZERBO',  phone: '+226 76 12 89 00', cmd: '1 commande',   mesure: 'Boubou 3 pcs', status: 'À traiter',  statusColor: 'bg-orange-100 text-orange-700' },
+    { name: 'Client démo 01', phone: 'Coordonnées masquées', cmd: 'Commande exemple', mesure: 'Mesures enregistrées', status: 'Prêt', statusColor: 'bg-green-100 text-green-700' },
+    { name: 'Client démo 02', phone: 'Coordonnées masquées', cmd: 'Commande exemple', mesure: 'Mesures enregistrées', status: 'En atelier', statusColor: 'bg-amber-100 text-amber-700' },
+    { name: 'Client démo 03', phone: 'Coordonnées masquées', cmd: 'Commande exemple', mesure: 'Mesures enregistrées', status: 'À traiter', statusColor: 'bg-orange-100 text-orange-700' },
   ])
   const [active, setActive] = useState(0)
 
@@ -27,10 +27,10 @@ function ClientMixerCard() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Users size={15} className="text-baa-terracotta" />
-            <span className="font-mono text-xs text-baa-muted uppercase tracking-widest">Fiches Mesures</span>
+            <span className="font-mono text-xs text-baa-muted uppercase tracking-widest">Fiche exemple · Données fictives</span>
           </div>
-          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Carnet de coupe 100% Hors-ligne</h3>
-          <p className="text-sm text-baa-muted mt-1 leading-snug">Épaule, poitrine, longueur : zéro carnet papier égaré.</p>
+          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Carnet de mensurations</h3>
+          <p className="text-sm text-baa-muted mt-1 leading-snug">Épaule, poitrine, longueur : les informations utiles au même endroit.</p>
         </div>
       </div>
 
@@ -92,11 +92,11 @@ function ClientMixerCard() {
 
 /* ─── CARD 2: Typewriter — Live Command Feed ──────────────────────── */
 const MESSAGES = [
-  'Commande #0042 • ALI • Robe brodée → En atelier ✂',
-  'Acompte reçu: 25 000 FCFA • Reste: 10 000 FCFA • Enregistré hors-ligne ✓',
-  'Client ZERBO: Confection sur-mesure • Prêt pour essayage',
-  'Notification WhatsApp: "Bonjour M. KOUAME, votre tenue est prête."',
-  'Caisse atelier: 125 000 FCFA encaissés cette semaine',
+  'Commande exemple • Statut : en atelier',
+  'Acompte enregistré • Solde à consulter',
+  'Modèle ajouté au carnet de références',
+  'Message WhatsApp prêt à être partagé',
+  'Commande exemple • Statut : prête',
 ]
 
 function TypewriterCard() {
@@ -138,39 +138,26 @@ function TypewriterCard() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <ClipboardList size={15} className="text-baa-terracotta" />
-            <span className="font-mono text-xs text-baa-muted uppercase tracking-widest">Commandes</span>
+            <span className="font-mono text-xs text-baa-muted uppercase tracking-widest">Exemple fictif · Commandes</span>
           </div>
-          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Suivi en temps réel</h3>
-          <p className="text-sm text-baa-muted mt-1 leading-snug">Statuts, délais et paiements en un coup d'œil.</p>
+          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Suivi des commandes</h3>
+          <p className="text-sm text-baa-muted mt-1 leading-snug">Visualisez les étapes et les informations saisies pour chaque confection.</p>
         </div>
         <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-full px-3 py-1.5">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
           </span>
-          <span className="text-xs font-mono text-green-700 font-medium">FLUX EN DIRECT</span>
+          <span className="text-xs font-mono text-green-700 font-medium">DÉMONSTRATION</span>
         </div>
       </div>
 
       {/* Terminal display */}
       <div className="flex-1 bg-baa-night rounded-3xl p-5 font-mono text-sm flex flex-col justify-start">
-        <div className="text-baa-muted/50 text-xs mb-3">$ baarasobe --flux commandes</div>
-        <div className="text-baa-terracotta leading-relaxed min-h-[4rem]">
+        <div className="text-baa-muted/50 text-xs mb-3">BAARASOBÈ · EXEMPLE D’INTERFACE</div>
+        <div className="text-baa-terracotta leading-relaxed min-h-[4rem]" aria-live="polite">
           <span>{displayed}</span>
           <span className="cursor-blink ml-0.5 inline-block w-0.5 h-4 bg-baa-terracotta align-middle" />
-        </div>
-        {/* Stats row */}
-        <div className="mt-auto pt-4 border-t border-white/5 grid grid-cols-3 gap-2">
-          {[
-            { label: 'Total',   value: '8' },
-            { label: 'En cours', value: '5' },
-            { label: 'Prêtes',  value: '3' },
-          ].map(s => (
-            <div key={s.label} className="text-center">
-              <div className="font-bold text-white text-lg leading-none">{s.value}</div>
-              <div className="text-baa-muted/60 text-[10px] mt-0.5">{s.label}</div>
-            </div>
-          ))}
         </div>
       </div>
     </div>
@@ -222,8 +209,8 @@ function PlannerCard() {
             <Scissors size={15} className="text-baa-terracotta" />
             <span className="font-mono text-xs text-baa-muted uppercase tracking-widest">Atelier</span>
           </div>
-          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Planifiez vos délais</h3>
-          <p className="text-sm text-baa-muted mt-1 leading-snug">Organisez vos livraisons semaine par semaine.</p>
+          <h3 className="font-sans font-bold text-baa-charcoal text-xl">Repérez vos échéances</h3>
+          <p className="text-sm text-baa-muted mt-1 leading-snug">Une mise en situation, sans donnée client réelle.</p>
         </div>
       </div>
 
@@ -254,10 +241,10 @@ function PlannerCard() {
       {/* Command item */}
       <div className="bg-white rounded-3xl border border-baa-terracotta/10 p-4 mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="font-semibold text-sm text-baa-charcoal">DIALLO Mamadou</span>
+          <span className="font-semibold text-sm text-baa-charcoal">Commande exemple</span>
           <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">En atelier</span>
         </div>
-        <p className="text-xs text-baa-muted">Grand Boubou Bazin · {activeDay !== null ? `Livraison ${DAYS[activeDay]}` : 'Choisir un jour...'}</p>
+        <p className="text-xs text-baa-muted">Confection · {activeDay !== null ? `Échéance ${DAYS[activeDay]}` : 'Choisir un jour...'}</p>
       </div>
 
       {/* Save Button */}
@@ -284,6 +271,7 @@ export default function Features() {
   const cardsRef   = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const ctx = gsap.context(() => {
       gsap.from(headRef.current.children, {
         y: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
@@ -312,7 +300,7 @@ export default function Features() {
           <span className="text-baa-terracotta">orchestré.</span>
         </h2>
         <p className="text-baa-muted text-lg max-w-lg mt-4 font-light leading-relaxed">
-          Trois outils qui fonctionnent ensemble — comme une équipe dans votre poche.
+          Mesures, commandes, paiements, modèles et messages WhatsApp : les repères utiles à votre atelier.
         </p>
       </div>
 
@@ -327,16 +315,14 @@ export default function Features() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-baa-success opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-baa-success" />
               </span>
-              Argument Essentiel Atelier
+              Repère produit
             </div>
             <h3 className="font-serif italic font-bold text-3xl md:text-4xl text-baa-cream leading-tight">
-              100% Autonome Hors-Ligne.<br />
-              <span className="text-baa-terracotta">Zéro coupure, zéro dépendance réseau.</span>
+              Les essentiels de l’atelier.<br />
+              <span className="text-baa-terracotta">Au même endroit.</span>
             </h3>
             <p className="font-sans text-baa-cream/70 text-sm md:text-base mt-3 max-w-2xl leading-relaxed font-light">
-              Dans l'atelier, pas besoin de Wifi ni de forfait données actif pour travailler. 
-              Enregistrez un nouveau client, notez ses 14 mesures anatomiques, encaissez un acompte et éditez un reçu : 
-              l'application répond instantanément et synchronise tout en arrière-plan dès qu'un réseau réapparaît.
+              Retrouvez dans Baarasobè les fiches clients, mensurations, commandes, paiements enregistrés et références de modèles. La formule gratuite indique un accès PWA hors ligne ; les modalités exactes dépendent de l’application et de la formule choisie.
             </p>
           </div>
 
@@ -346,8 +332,8 @@ export default function Features() {
                 01
               </div>
               <div>
-                <p className="text-xs font-bold text-baa-cream">Accès mesures immédiat</p>
-                <p className="text-[11px] text-baa-cream/50">Même en sous-sol ou zone blanche</p>
+                <p className="text-xs font-bold text-baa-cream">Fiches de mensurations</p>
+                <p className="text-[11px] text-baa-cream/50">Retrouvez les données de vos clients</p>
               </div>
             </div>
 
@@ -356,8 +342,8 @@ export default function Features() {
                 02
               </div>
               <div>
-                <p className="text-xs font-bold text-baa-cream">Zéro perte de données</p>
-                <p className="text-[11px] text-baa-cream/50">Stockage local sécurisé sur votre téléphone</p>
+                <p className="text-xs font-bold text-baa-cream">Échanges WhatsApp</p>
+                <p className="text-[11px] text-baa-cream/50">Préparez un message à partager vous-même</p>
               </div>
             </div>
           </div>

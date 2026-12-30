@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Sparkles, Eye } from 'lucide-react'
+import { appScreen } from '../config/assets'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -10,31 +11,25 @@ const SCREENS = [
     title: "Tableau de bord atelier",
     category: "Vue d'ensemble",
     desc: "Suivez vos commandes actives, délais de confection et recettes du mois avec statut Admin.",
-    image: "/app-screens/dashboard_pro.jpg",
-  },
-  {
-    title: "Gestion des clients & mesures",
-    category: "Clients",
-    desc: "Carnet de mesures numérique infalsifiable avec contact WhatsApp direct pour chaque client.",
-    image: "/app-screens/media_1793970831262_bc96a273.jpg",
+    image: appScreen("dashboard_pro.jpg"),
   },
   {
     title: "Suivi des confections & ateliers",
     category: "Production",
     desc: "Classement par statut de coupe : À traiter, En atelier, Prêt, avec acomptes et reliquats.",
-    image: "/app-screens/orders_large.jpg",
+    image: appScreen("orders_large.jpg"),
   },
   {
-    title: "Caisse & Finances sans impayé",
+    title: "Caisse & finances",
     category: "Trésorerie",
-    desc: "Contrôle des encaissements en temps réel et suivi rigoureux du reste à payer par commande.",
-    image: "/app-screens/media_1793970831290_9f656173.jpg",
+    desc: "Consultez les paiements saisis et le reste à payer pour vos commandes.",
+    image: appScreen("media_1793970831290_9f656173.jpg"),
   },
   {
     title: "Formules adaptées à votre atelier",
     category: "Abonnements",
     desc: "Passez du mode Gratuit aux formules Essentiel et Pro avec sauvegarde de vos modèles et photos.",
-    image: "/app-screens/media_1793970831262_ed2e4134.jpg",
+    image: appScreen("media_1793970831262_ed2e4134.jpg"),
   },
 ]
 
@@ -44,6 +39,7 @@ export default function AppShowcase() {
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current.children, {
         y: 40,
@@ -77,10 +73,13 @@ export default function AppShowcase() {
             <span className="text-baa-terracotta">Sans filtre, sur votre écran.</span>
           </h2>
           <p className="font-sans text-baa-muted text-base md:text-lg mt-4 font-light leading-relaxed">
-            Chaque pixel de cette landing page découle directement de l'expérience native de Baarasobe.
-            Découvrez l'interface conçue pour simplifier la vie des maîtres-tailleurs.
+            Découvrez des captures de l’application et les outils pensés pour accompagner le quotidien d’un atelier de couture.
           </p>
         </div>
+
+        <p className="text-center text-xs text-baa-muted -mt-12 mb-12">
+          Captures de démonstration — les données visibles servent à illustrer l’interface.
+        </p>
 
         {/* Interactive Device Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -135,6 +134,8 @@ export default function AppShowcase() {
                   src={SCREENS[activeIndex].image}
                   alt={SCREENS[activeIndex].title}
                   className="w-full h-full object-cover object-top transition-opacity duration-500 animate-fadeIn"
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Subtle sheen highlight */}

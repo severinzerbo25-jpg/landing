@@ -8,15 +8,18 @@ export default {
     extend: {
       colors: {
         baa: {
-          cream:      '#FAF6F0',
-          terracotta: '#C5602A',
-          night:      '#2C1810',
-          warm:       '#FFFFFF',
-          salmon:     '#F5E0D0',
-          charcoal:   '#1A1A1A',
-          muted:      '#6B5E57',
-          success:    '#4CAF50',
-          warning:    '#F59E0B',
+          cream:      '#F6EFE2',
+          terracotta: '#A85A32',
+          night:      '#24130B',
+          warm:       '#FFF9F0',
+          salmon:     '#F0DDC8',
+          charcoal:   '#2D1B12',
+          muted:      '#766459',
+          success:    '#4E7A5C',
+          warning:    '#C28A3E',
+          brown:      '#582818',
+          caramel:    '#DC9051',
+          thread:     '#F5DEB7',
         }
       },
       fontFamily: {

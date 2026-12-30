@@ -1,7 +1,17 @@
-import { X, Smartphone, Download, MessageCircle, ShieldCheck } from 'lucide-react'
+import { useEffect } from 'react'
+import { X, Smartphone, Download, MessageCircle } from 'lucide-react'
 import { APK_DOWNLOAD_URL, WHATSAPP_LINK_REQUEST_URL } from '../config/links'
 
 export default function DownloadModal({ isOpen, onClose }) {
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
+
   if (!isOpen) return null
 
   return (
@@ -13,7 +23,12 @@ export default function DownloadModal({ isOpen, onClose }) {
       />
 
       {/* Boîte de dialogue */}
-      <div className="relative w-full max-w-md bg-white rounded-5xl border border-baa-terracotta/20 shadow-2xl p-6 md:p-8 z-10 overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="download-title"
+        className="relative w-full max-w-md bg-white rounded-5xl border border-baa-terracotta/20 shadow-2xl p-6 md:p-8 z-10 overflow-hidden"
+      >
         {/* Bouton Fermer */}
         <button
           onClick={onClose}
@@ -32,14 +47,14 @@ export default function DownloadModal({ isOpen, onClose }) {
             <span className="font-mono text-[11px] text-baa-terracotta uppercase tracking-widest font-semibold">
               Installation Directe
             </span>
-            <h3 className="font-serif italic font-bold text-baa-charcoal text-2xl">
+            <h3 id="download-title" className="font-serif italic font-bold text-baa-charcoal text-2xl">
               Télécharger l'APK
             </h3>
           </div>
         </div>
 
         <p className="text-sm text-baa-muted mb-6 leading-relaxed font-light">
-          Installez Baarasobè directement sur votre téléphone Android. Fonctionne à 100% hors-ligne.
+          Installez Baarasobè directement sur votre téléphone Android.
         </p>
 
         {/* Bouton Unique : Télécharger l'APK */}
@@ -67,19 +82,14 @@ export default function DownloadModal({ isOpen, onClose }) {
               href={WHATSAPP_LINK_REQUEST_URL}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 px-4 border border-[#25D366]/30 bg-[#25D366]/10 text-green-800 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors"
+              className="w-full py-3 px-4 border border-baa-success/30 bg-baa-success/10 text-baa-success rounded-2xl font-semibold text-xs flex items-center justify-center gap-2 hover:bg-baa-success/20 transition-colors"
             >
-              <MessageCircle size={16} className="text-[#25D366]" />
+              <MessageCircle size={16} />
               <span>Recevoir le lien par WhatsApp</span>
             </a>
           </div>
         </div>
 
-        {/* Badge sécurité */}
-        <div className="mt-6 flex items-center justify-center gap-1.5 text-[11px] text-baa-muted font-light">
-          <ShieldCheck size={13} className="text-green-600" />
-          <span>Fichier APK officiel, garanti sans virus</span>
-        </div>
       </div>
     </div>
   )

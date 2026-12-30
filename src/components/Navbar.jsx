@@ -7,11 +7,11 @@ import { LOGIN_URL } from '../config/links'
 gsap.registerPlugin(ScrollTrigger)
 
 const NAV_LINKS = [
-  { label: 'Aperçu',        href: '#app-preview',  section: 'app-preview'  },
-  { label: 'Fonctionnalités', href: '#features',   section: 'features'     },
-  { label: 'Philosophie',   href: '#philosophy',    section: 'philosophy'   },
-  { label: 'Tarifs',        href: '#pricing',       section: 'pricing'      },
-  { label: 'Avis & FAQ',    href: '#faq',           section: 'faq'          },
+  { label: 'La démonstration', href: '#act-measures', section: 'act-measures' },
+  { label: 'Fonctionnalités', href: '#features', section: 'features' },
+  { label: 'Notre approche', href: '#philosophy', section: 'philosophy' },
+  { label: 'Tarifs', href: '#pricing', section: 'pricing' },
+  { label: 'FAQ', href: '#faq', section: 'faq' },
 ]
 
 export default function Navbar({ onOpenDownload }) {
@@ -46,6 +46,7 @@ export default function Navbar({ onOpenDownload }) {
 
   /* ─── Animation d'entrée ──────────────────────────────────────── */
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const ctx = gsap.context(() => {
       gsap.fromTo(navRef.current,
         { y: -80, opacity: 0 },
@@ -107,14 +108,6 @@ export default function Navbar({ onOpenDownload }) {
             className="flex items-center gap-2.5 flex-shrink-0 group"
             aria-label="Baarasobè — retour en haut"
           >
-            <div className={`
-              w-8 h-8 rounded-xl flex items-center justify-center shadow-md
-              transition-all duration-300
-              ${atTop ? 'bg-baa-terracotta' : 'bg-baa-night'}
-              group-hover:scale-105
-            `}>
-              <span className="font-serif text-white font-bold text-sm italic">B</span>
-            </div>
             <span className={`
               font-sans font-bold text-sm tracking-tight
               transition-colors duration-300
@@ -173,7 +166,7 @@ export default function Navbar({ onOpenDownload }) {
               `}
             >
               <LogIn size={13} strokeWidth={2.2} />
-              <span>Connexion</span>
+              <span>Créer mon atelier</span>
             </a>
 
             {/* Télécharger */}
@@ -242,9 +235,6 @@ export default function Navbar({ onOpenDownload }) {
         {/* En-tête panel mobile */}
         <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-baa-terracotta/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-baa-night flex items-center justify-center">
-              <span className="font-serif text-white font-bold text-sm italic">B</span>
-            </div>
             <span className="font-sans font-bold text-baa-charcoal text-sm tracking-tight">
               Baarasobè
             </span>
@@ -310,7 +300,7 @@ export default function Navbar({ onOpenDownload }) {
               "
             >
               <LogIn size={16} />
-              <span>Connexion à l'Atelier</span>
+              <span>Créer mon atelier gratuitement</span>
             </a>
 
             <button

@@ -26,7 +26,7 @@ const PLANS = [
       { text: "Accès 100% hors-ligne (PWA)", strong: "100% hors-ligne" },
     ],
     nonInclus: [
-      "Pas de messages WhatsApp automatiques",
+      "Pas de raccourci WhatsApp 1 clic",
       "Pas de photos de tissus ni de modèles",
       "Pas de module caisse",
       "Pas de suivi des impayés",
@@ -38,18 +38,18 @@ const PLANS = [
     price: '1 900',
     unit: 'FCFA / mois',
     badge: 'Essentiel',
-    badgeColor: 'bg-blue-100 text-blue-700',
+    badgeColor: 'bg-baa-salmon text-baa-brown',
     featured: false,
     cardBg: 'bg-white',
-    borderColor: 'border-blue-200 shadow-md',
+    borderColor: 'border-baa-terracotta/20 shadow-md',
     buttonLabel: 'Passer à la Formule Essentiel (1 900 F)',
-    buttonClass: 'bg-[#2563EB] text-white hover:bg-blue-700', // Le bouton bleu exact de votre capture d'écran !
+    buttonClass: 'bg-baa-terracotta text-white hover:bg-baa-night',
     inclus: [
       { text: "✓ Tout le Plan Gratuit inclus", strong: "Tout le Plan Gratuit inclus" },
       { text: "Jusqu'à 30 clients au total", strong: "30 clients" },
       { text: "Jusqu'à 25 commandes par mois", strong: "25 commandes" },
       { text: "15 modèles personnalisés", strong: "15 modèles" },
-      { text: "Messages WhatsApp 1 clic", strong: "WhatsApp 1 clic" },
+      { text: "Messages WhatsApp préparés en 1 clic", strong: "WhatsApp 1 clic" },
     ],
     nonInclus: [
       "Photos de tissus & modèles limitées",
@@ -86,6 +86,7 @@ export default function Pricing({ onOpenDownload }) {
   const cardsRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     // Si GSAP ou ScrollTrigger a un délai ou si la section est déjà dans le viewport
     const ctx = gsap.context(() => {
       if (headRef.current && headRef.current.children.length > 0) {
