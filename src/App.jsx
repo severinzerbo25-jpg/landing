@@ -22,7 +22,7 @@ export default function App() {
   }
 
   return (
-    <div className="bg-baa-cream font-sans text-baa-charcoal overflow-x-hidden">
+    <div className="bg-baa-cream font-sans text-baa-charcoal overflow-x-clip">
       <Navbar onOpenDownload={handleOpenDownload} />
       <ThreadJourney onOpenDownload={handleOpenDownload} />
       <AppShowcase />

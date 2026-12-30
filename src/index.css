@@ -118,26 +118,29 @@ html {
 .thread-journey {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   background: #24130b;
   color: #f6efe2;
 }
 
 .journey-scene {
-  position: absolute;
+  position: sticky;
+  top: 0;
   z-index: 1;
-  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   pointer-events: none;
 }
 
 .cinematic-canvas {
-  position: sticky;
-  top: 0;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  opacity: 0.82;
+  height: 100%;
+  opacity: 0.94;
 }
 
 .cinematic-hero {
@@ -168,7 +171,7 @@ html {
 
 .cinematic-hero__shade {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
   inset: 0;
   background: linear-gradient(90deg, #24130b 0%, rgb(36 19 11 / 94%) 36%, rgb(36 19 11 / 22%) 100%),
     linear-gradient(0deg, rgb(36 19 11 / 45%), transparent 45%);
@@ -344,11 +347,11 @@ html {
   min-height: 94svh;
   align-items: center;
   padding: 6rem max(1.5rem, calc((100vw - 1320px) / 2));
-  background: linear-gradient(90deg, rgb(36 19 11 / 94%), rgb(36 19 11 / 72%));
+  background: linear-gradient(90deg, rgb(36 19 11 / 68%), rgb(36 19 11 / 82%));
 }
 
 .journey-act:nth-of-type(odd) {
-  background: linear-gradient(90deg, rgb(36 19 11 / 79%), rgb(36 19 11 / 94%));
+  background: linear-gradient(90deg, rgb(36 19 11 / 62%), rgb(36 19 11 / 82%));
 }
 
 .journey-act__inner {
@@ -464,7 +467,7 @@ html {
   padding: 6rem 1.5rem;
   background:
     radial-gradient(ellipse at 50% 0%, rgb(168 90 50 / 32%), transparent 54%),
-    #24130b;
+    rgb(36 19 11 / 78%);
   text-align: center;
 }
 
@@ -499,30 +502,37 @@ html {
 @media (max-width: 767px) {
   .cinematic-canvas {
     height: 100svh;
-    opacity: 0.58;
+    opacity: 1;
   }
 
   .cinematic-hero {
     min-height: 92svh;
     align-items: flex-end;
     background:
-      radial-gradient(ellipse at 70% 22%, rgb(168 90 50 / 35%), transparent 40%),
+      radial-gradient(ellipse at 50% 14%, rgb(220 144 81 / 28%), transparent 35%),
+      radial-gradient(ellipse at 50% 22%, rgb(168 90 50 / 22%), transparent 54%),
       #24130b;
   }
 
   .cinematic-hero__shade {
-    background: linear-gradient(0deg, #24130b 0%, rgb(36 19 11 / 88%) 48%, rgb(36 19 11 / 16%) 100%);
+    background: linear-gradient(
+      0deg,
+      #24130b 0%,
+      rgb(36 19 11 / 94%) 31%,
+      rgb(36 19 11 / 68%) 56%,
+      rgb(36 19 11 / 12%) 100%
+    );
   }
 
   .cinematic-hero__content {
     width: min(100% - 2.5rem, 560px);
-    padding: 8rem 0 7.5rem;
+    padding: 16.25rem 0 1.25rem;
   }
 
   .cinematic-hero h1 {
     max-width: 100%;
-    font-size: clamp(3.45rem, 14vw, 5.4rem);
-    line-height: 0.88;
+    font-size: clamp(2.8rem, 12vw, 3.5rem);
+    line-height: 0.92;
   }
 
   .cinematic-hero__intro {
@@ -554,7 +564,7 @@ html {
   .journey-act {
     min-height: auto;
     padding: 5.5rem 1.4rem;
-    background: rgb(36 19 11 / 88%);
+    background: linear-gradient(180deg, rgb(36 19 11 / 70%), rgb(36 19 11 / 83%));
   }
 
   .journey-act__inner {

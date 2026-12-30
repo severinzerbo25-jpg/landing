@@ -25,57 +25,93 @@ const THREAD_POINTS = [
 ]
 
 const CAMERA_X = [0, 0.55, -0.35, 0.45, -0.4, 0]
+const MOBILE_CAMERA_X = [0, 0.28, -0.22, 0.28, -0.25, 0]
 
-function createSpool() {
+const MOBILE_THREAD_POINTS = [
+  [0.9, 5.2, 0],
+  [1.45, 4.5, 0.1],
+  [0.8, 3.4, 0.2],
+  [-1.1, 2, 0],
+  [-1.5, 0.5, -0.1],
+  [0.1, -1, 0.2],
+  [1.45, -2.5, 0],
+  [1.25, -4.1, 0.2],
+  [-0.55, -5.6, 0],
+  [-1.5, -7.2, -0.2],
+  [-0.25, -8.8, 0.1],
+  [1.4, -10.5, 0],
+  [0.75, -12.1, 0.2],
+  [-1.1, -13.7, 0],
+  [-1.1, -15.3, -0.1],
+  [0.2, -17, 0],
+]
+
+function createSpool(mobile) {
   const spool = new THREE.Group()
   const wood = new THREE.MeshStandardMaterial({
-    color: 0x8b4b2d,
-    roughness: 0.46,
-    metalness: 0.08,
+    color: 0x65351f,
+    roughness: 0.58,
+    metalness: 0.04,
   })
   const copper = new THREE.MeshStandardMaterial({
-    color: 0xdc9051,
-    roughness: 0.27,
-    metalness: 0.5,
+    color: 0xb9703c,
+    roughness: 0.32,
+    metalness: 0.36,
   })
   const fiber = new THREE.MeshStandardMaterial({
     color: 0xa85a32,
-    roughness: 0.84,
-  })
-  const sheen = new THREE.MeshStandardMaterial({
-    color: 0xf5deb7,
-    roughness: 0.5,
+    roughness: 0.78,
+    metalness: 0.01,
+    emissive: 0x321509,
+    emissiveIntensity: 0.28,
   })
 
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 1.8, 48), wood)
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 1.78, mobile ? 32 : 48), wood)
   core.castShadow = true
   core.receiveShadow = true
   spool.add(core)
 
   for (const y of [-0.98, 0.98]) {
-    const flange = new THREE.Mesh(new THREE.CylinderGeometry(1.04, 1.04, 0.18, 48), copper)
+    const flange = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.04, 1.04, 0.17, mobile ? 32 : 48),
+      copper,
+    )
     flange.position.y = y
     flange.castShadow = true
     flange.receiveShadow = true
     spool.add(flange)
+
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.99, 0.025, 6, mobile ? 28 : 48),
+      wood,
+    )
+    rim.rotation.x = Math.PI / 2
+    rim.position.y = y + (y > 0 ? 0.09 : -0.09)
+    spool.add(rim)
   }
 
-  const ringCount = window.matchMedia('(max-width: 767px)').matches ? 24 : 38
-  for (let index = 0; index < ringCount; index += 1) {
-    const y = -0.82 + (index / (ringCount - 1)) * 1.64
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.755, index % 3 === 0 ? 0.022 : 0.012, 5, 48),
-      index % 4 === 0 ? sheen : fiber,
+  const turns = mobile ? 22 : 34
+  const segments = turns * (mobile ? 18 : 24)
+  const windingPoints = Array.from({ length: segments + 1 }, (_, index) => {
+    const progress = index / segments
+    const angle = progress * turns * Math.PI * 2
+    return new THREE.Vector3(
+      0.755 * Math.cos(angle),
+      -0.83 + progress * 1.66,
+      0.755 * Math.sin(angle),
     )
-    ring.rotation.x = Math.PI / 2
-    ring.position.y = y
-    spool.add(ring)
-  }
+  })
+  const windingCurve = new THREE.CatmullRomCurve3(windingPoints)
+  const winding = new THREE.Mesh(
+    new THREE.TubeGeometry(windingCurve, segments, 0.024, mobile ? 4 : 5, false),
+    fiber,
+  )
+  spool.add(winding)
 
   return spool
 }
 
-function createNeedle() {
+function createNeedle(mobile, spoolY) {
   const needle = new THREE.Group()
   const metal = new THREE.MeshStandardMaterial({
     color: 0xf5deb7,
@@ -90,7 +126,7 @@ function createNeedle() {
   eye.position.y = 1.85
   needle.add(eye)
   needle.rotation.z = -0.76
-  needle.position.set(2.05, 0.24, 0.45)
+  needle.position.set(mobile ? 1.05 : 2.05, spoolY + (mobile ? 0.12 : 0.24), 0.45)
   return needle
 }
 
@@ -128,31 +164,39 @@ export default function CinematicScene({ journeyRef }) {
     const camera = new THREE.PerspectiveCamera(34, canvas.clientWidth / canvas.clientHeight, 0.1, 80)
     camera.position.set(0, 0.2, 10.8)
 
-    scene.add(new THREE.AmbientLight(0xffe7c8, 1.4))
-    const keyLight = new THREE.DirectionalLight(0xffd09a, 4.2)
-    keyLight.position.set(-3, 5, 7)
+    scene.add(new THREE.AmbientLight(0xffe7c8, 1.8))
+    const keyLight = new THREE.DirectionalLight(0xffd09a, 5)
+    keyLight.position.set(-3, mobile ? 7 : 5, 7)
     scene.add(keyLight)
-    const rimLight = new THREE.PointLight(0xc66a3c, 32, 20)
-    rimLight.position.set(4, 1, 2)
+    const rimLight = new THREE.PointLight(0xe28c53, 24, 18)
+    rimLight.position.set(mobile ? 2 : 4, mobile ? 6 : 1, 2)
     scene.add(rimLight)
+    const fillLight = new THREE.PointLight(0xf5deb7, 13, 15)
+    fillLight.position.set(-3, mobile ? 4 : -1, 4)
+    scene.add(fillLight)
 
-    const spool = createSpool()
-    spool.position.set(2.15, 0.25, 0)
+    const initialScale = mobile ? 0.72 : 1
+    const initialSpoolY = mobile ? 5.7 : 0.25
+    const spool = createSpool(mobile)
+    spool.position.set(mobile ? 0.15 : 2.15, initialSpoolY, 0)
     scene.add(spool)
 
-    const needle = createNeedle()
+    const needle = createNeedle(mobile, initialSpoolY)
     scene.add(needle)
 
     const threadCurve = new THREE.CatmullRomCurve3(
-      THREAD_POINTS.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
+      (mobile ? MOBILE_THREAD_POINTS : THREAD_POINTS)
+        .map(([x, y, z]) => new THREE.Vector3(x, y, z)),
     )
-    const threadGeometry = new THREE.BufferGeometry().setFromPoints(threadCurve.getPoints(1400))
-    const threadMaterial = new THREE.LineBasicMaterial({
+    const threadGeometry = new THREE.TubeGeometry(threadCurve, mobile ? 720 : 1400, 0.025, 5, false)
+    const threadMaterial = new THREE.MeshStandardMaterial({
       color: 0xf5deb7,
-      transparent: true,
-      opacity: 0.92,
+      roughness: 0.56,
+      metalness: 0.02,
+      emissive: 0x70421f,
+      emissiveIntensity: 0.38,
     })
-    const thread = new THREE.Line(threadGeometry, threadMaterial)
+    const thread = new THREE.Mesh(threadGeometry, threadMaterial)
     threadGeometry.setDrawRange(0, 0)
     scene.add(thread)
 
@@ -177,8 +221,10 @@ export default function CinematicScene({ journeyRef }) {
       const height = canvas.clientHeight
       if (!width || !height) return
       camera.aspect = width / height
-      camera.fov = mobile ? 43 : 34
-      camera.position.z = mobile ? 12.8 : 10.8
+      camera.fov = mobile ? 42 : 34
+      camera.position.z = mobile ? 12.4 : 10.8
+      if (mobile) camera.position.y = 2.7
+      camera.lookAt(0, camera.position.y, 0)
       camera.updateProjectionMatrix()
       renderer.setSize(width, height, false)
       render()
@@ -186,36 +232,53 @@ export default function CinematicScene({ journeyRef }) {
 
     const setProgress = (progress) => {
       const safeProgress = Math.max(0, Math.min(1, progress))
-      threadGeometry.setDrawRange(0, Math.floor(1400 * safeProgress))
-      camera.position.y = 0.2 - safeProgress * 22.6
-      const cameraIndex = safeProgress * (CAMERA_X.length - 1)
+      const reveal = 0.08 + safeProgress * 0.92
+      const drawCount = threadGeometry.index?.count ?? threadGeometry.attributes.position.count
+      threadGeometry.setDrawRange(0, Math.floor(drawCount * reveal))
+      camera.position.y = mobile
+        ? 2.7 - safeProgress * 19.7
+        : 0.2 - safeProgress * 22.6
+      const cameraPoints = mobile ? MOBILE_CAMERA_X : CAMERA_X
+      const cameraIndex = safeProgress * (cameraPoints.length - 1)
       const startIndex = Math.floor(cameraIndex)
       const blend = cameraIndex - startIndex
-      const nextIndex = Math.min(startIndex + 1, CAMERA_X.length - 1)
-      camera.position.x = THREE.MathUtils.lerp(CAMERA_X[startIndex], CAMERA_X[nextIndex], blend)
+      const nextIndex = Math.min(startIndex + 1, cameraPoints.length - 1)
+      camera.position.x = THREE.MathUtils.lerp(cameraPoints[startIndex], cameraPoints[nextIndex], blend)
       camera.lookAt(camera.position.x, camera.position.y, 0)
 
       const returnToSpool = Math.max(0, (safeProgress - 0.84) / 0.16)
-      const introScale = safeProgress < 0.16 ? 1 - safeProgress * 1.6 : 0.74
+      const introScale = safeProgress < 0.16
+        ? initialScale - safeProgress * (mobile ? 0.25 : 1.6)
+        : 0.74
       const scale = THREE.MathUtils.lerp(introScale, 1, returnToSpool)
       spool.scale.setScalar(scale)
-      spool.position.y = THREE.MathUtils.lerp(0.25, camera.position.y, returnToSpool)
+      spool.position.y = THREE.MathUtils.lerp(initialSpoolY, camera.position.y, returnToSpool)
       spool.rotation.y = safeProgress * Math.PI * 1.4
-      needle.rotation.z = -0.76 + safeProgress * 0.68
-      threadMaterial.color.setHSL(0.095 - safeProgress * 0.018, 0.54, 0.78)
+      needle.rotation.z = -0.76 + safeProgress * 0.42
+      threadMaterial.color.setHSL(0.105 - safeProgress * 0.018, 0.48, 0.78)
       render()
     }
 
     resize()
+    setProgress(0)
     if (reducedMotion) {
-      threadGeometry.setDrawRange(0, 1400)
+      const drawCount = threadGeometry.index?.count ?? threadGeometry.attributes.position.count
+      threadGeometry.setDrawRange(0, drawCount)
       render()
     } else {
       const intro = gsap.timeline({ onUpdate: render })
-      intro.fromTo(spool.scale, { x: 0.78, y: 0.78, z: 0.78 }, {
-        x: 1, y: 1, z: 1, duration: 1.3, ease: 'power3.out',
+      const introScale = initialScale * 0.72
+      intro.fromTo(spool.scale, {
+        x: introScale, y: introScale, z: introScale,
+      }, {
+        x: initialScale, y: initialScale, z: initialScale, duration: 1.6, ease: 'power3.out',
       })
-      intro.from(needle.rotation, { z: -1.3, duration: 1.1, ease: 'power2.out' }, '-=0.7')
+      intro.fromTo(spool.rotation, { y: -0.65 }, {
+        y: 0, duration: 1.8, ease: 'power2.out',
+      }, '-=1.2')
+      intro.fromTo(needle.rotation, { z: -1.12 }, {
+        z: -0.76, duration: 1.25, ease: 'power2.out',
+      }, '-=1.35')
 
       const trigger = ScrollTrigger.create({
         trigger: journey,
