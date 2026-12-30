@@ -11,32 +11,36 @@ const CREATIONS = [
     fabric: "Bazin Riche Teinté",
     time: "4 jours de confection",
     client: "Commande Mariage",
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=85&fit=crop",
+    image: "https://39r8ad5falm2miy8.public.blob.vercel-storage.com/posts/kente-ankara-style-ghanaian-fashion-truths-revealed-blob-17YJ1EESke6YqZAL38zvDbbjQneYvb.png",
     tag: "Haute Couture",
+    alt: "Atelier de couture africain : une couturière note des mesures près des tissus et des machines",
   },
   {
     title: "Ensemble Veste Tailleur & Pantalon",
     fabric: "Laine Fine & Doublure Satin",
     time: "3 jours de confection",
     client: "Tenue Cérémonie",
-    image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=85&fit=crop",
+    image: "https://www.seamstars.com/assets/blog/how_to_order_online.webp",
     tag: "Coupe Moderne",
+    alt: "Patrons de couture, carnet de notes, tissus wax et outils de coupe sur une table d’atelier",
   },
   {
     title: "Robe Longue Galbée & Évasée",
     fabric: "Soie & Dentelle Perlée",
     time: "2 jours de confection",
     client: "Robe de Soirée",
-    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=85&fit=crop",
+    image: "https://dbi2j5plmzctc.cloudfront.net/media/images/Tailor_working_with_chitenge_fabric_-_SOPA_Ima.width-750.png",
     tag: "Sur-Mesure",
+    alt: "Couturière africaine travaillant un tissu imprimé à la machine à coudre",
   },
   {
     title: "Chemise Col Officier & Finitions Main",
     fabric: "Coton Égyptien Peigné",
     time: "24h en atelier",
     client: "Collection Urbaine",
-    image: "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=85&fit=crop",
+    image: "https://www.wildernesstrust.com/media/za5avwbo/impact-challenge-2026-feature-image-sabyinyo_sacola.jpg?height=809&rmode=crop&rxy=0.7630260291701567%2C0.42347484964478904",
     tag: "Prêt-à-Porter",
+    alt: "Couturière dans son atelier devant sa machine, entourée de tissus africains",
   },
 ]
 
@@ -95,7 +99,7 @@ export default function AtelierLookbook() {
               <div className="relative aspect-[4/5] overflow-hidden bg-baa-night/5">
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={CREATIONS[idx].alt || item.title}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 {/* Badge Tag */}
