@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
-import ThreadJourney from './components/ThreadJourney'
+import FilmJourney from './components/FilmJourney'
 import DownloadModal from './components/DownloadModal'
-import './components/cinematic-landing.css'
 
 export default function App() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false)
@@ -14,7 +13,7 @@ export default function App() {
   return (
     <div className="overflow-x-clip">
       <Navbar onOpenDownload={handleOpenDownload} />
-      <ThreadJourney onOpenDownload={handleOpenDownload} />
+      <FilmJourney onOpenDownload={handleOpenDownload} />
       <DownloadModal isOpen={downloadModalOpen} onClose={() => setDownloadModalOpen(false)} />
     </div>
   )
