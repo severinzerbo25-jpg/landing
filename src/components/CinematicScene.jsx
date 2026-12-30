@@ -67,25 +67,62 @@ function createSpool(mobile) {
 
 function createSewingMachine() {
   const group = new THREE.Group()
-  const enamel = mat(0x3b2117, 0.28, 0.24)
-  const copper = mat(0xc17a48, 0.32, 0.55)
-  const steel = mat(0xd9c6a8, 0.22, 0.78)
+  const enamel = mat(0x3b2117, 0.27, 0.28)
+  const copper = mat(0xc17a48, 0.3, 0.58)
+  const steel = mat(0xd9c6a8, 0.2, 0.82)
   const dark = mat(0x1d120d, 0.42, 0.12)
   const fabric = mat(0xc18b62, 0.88)
-  // Table and cloth
+
   addBox(group, [4.5, 0.28, 1.8], [0, -0.35, 0], dark)
   const cloth = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.45), fabric)
   cloth.rotation.x = -Math.PI / 2
   cloth.position.set(-0.05, -0.195, 0.03)
   cloth.receiveShadow = true
   group.add(cloth)
-  // Cast-metal machine silhouette
-  addBox(group, [3.25, 0.34, 0.68], [-0.12, 0.05, 0], enamel)
-  addBox(group, [0.48, 1.72, 0.68], [-1.42, 0.87, 0], enamel)
-  addBox(group, [2.75, 0.52, 0.68], [-0.05, 1.58, 0], enamel)
-  addBox(group, [0.5, 0.92, 0.68], [1.18, 1.15, 0], enamel)
-  addBox(group, [0.72, 0.13, 0.84], [0.78, 0.38, 0], copper)
-  // Needle bar and presser foot
+
+  // Corps moulé en une seule silhouette avec un véritable arceau ouvert.
+  const silhouette = new THREE.Shape()
+  silhouette.moveTo(-1.9, -0.18)
+  silhouette.lineTo(1.55, -0.18)
+  silhouette.lineTo(1.55, 1.48)
+  silhouette.quadraticCurveTo(1.55, 1.84, 1.2, 1.84)
+  silhouette.lineTo(-1.12, 1.84)
+  silhouette.quadraticCurveTo(-1.5, 1.84, -1.5, 1.48)
+  silhouette.lineTo(-1.5, 0.18)
+  silhouette.lineTo(-1.9, 0.18)
+  silhouette.closePath()
+
+  const opening = new THREE.Path()
+  opening.moveTo(-1.02, 0.24)
+  opening.lineTo(-0.88, 1.08)
+  opening.quadraticCurveTo(-0.84, 1.39, -0.48, 1.39)
+  opening.lineTo(0.54, 1.39)
+  opening.quadraticCurveTo(0.88, 1.39, 0.88, 1.05)
+  opening.lineTo(0.88, 0.24)
+  opening.closePath()
+  silhouette.holes.push(opening)
+
+  const castBody = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(silhouette, {
+      depth: 0.64, bevelEnabled: true, bevelSegments: 3, steps: 1,
+      bevelSize: 0.055, bevelThickness: 0.055,
+    }),
+    enamel,
+  )
+  castBody.position.z = -0.32
+  castBody.castShadow = true
+  castBody.receiveShadow = true
+  group.add(castBody)
+
+  addBox(group, [0.62, 0.86, 0.035], [1.19, 0.92, 0.355], copper)
+  addBox(group, [0.43, 0.12, 0.78], [0.78, 0.24, 0.02], steel)
+  addBox(group, [0.58, 0.075, 0.72], [0.78, 0.37, 0.02], copper)
+  for (const [x, y] of [[1.22, 1.24], [1.22, 0.58], [-1.28, 1.53]]) {
+    const screw = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), steel)
+    screw.position.set(x, y, 0.39)
+    group.add(screw)
+  }
+
   const needleBar = new THREE.Group()
   const needle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.012, 0.92, 12), steel)
   needle.position.y = -0.4
@@ -93,10 +130,9 @@ function createSewingMachine() {
   addBox(needleBar, [0.42, 0.09, 0.12], [0.12, -0.84, 0], steel)
   needleBar.position.set(0.82, 0.72, 0.42)
   group.add(needleBar)
-  // Hand wheel, hub and belt
+
   const wheel = new THREE.Group()
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.075, 12, 48), copper)
-  wheel.add(ring)
+  wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.075, 12, 48), copper))
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 24), steel)
   hub.rotation.x = Math.PI / 2
   wheel.add(hub)
@@ -106,21 +142,25 @@ function createSewingMachine() {
   }
   wheel.position.set(-1.82, 0.85, 0.45)
   group.add(wheel)
-  const stitchMaterial = mat(0xf0d4ad, 0.65)
-  const stitches = new THREE.Group()
-  for (let i = 0; i < 28; i += 1) {
-    const dash = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.018, 0.035), stitchMaterial)
-    dash.position.set(-1.15 + i * 0.078, -0.177, 0.25)
-    stitches.add(dash)
-  }
-  group.add(stitches)
-  // Small thread spool mounted on the machine
+
   const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 12), steel)
   pin.position.set(-0.95, 2.03, 0)
   group.add(pin)
   const miniSpool = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 24), mat(0xd6a16e, 0.8))
   miniSpool.position.set(-0.95, 2.36, 0)
   group.add(miniSpool)
+  const threadGuide = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), steel)
+  threadGuide.position.set(-0.42, 1.97, 0.36)
+  group.add(threadGuide)
+
+  const stitches = new THREE.Group()
+  const stitchMaterial = mat(0xf0d4ad, 0.65)
+  for (let i = 0; i < 28; i += 1) {
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.018, 0.035), stitchMaterial)
+    dash.position.set(-1.15 + i * 0.078, -0.177, 0.25)
+    stitches.add(dash)
+  }
+  group.add(stitches)
   return { group, wheel, needleBar, stitches }
 }
 
@@ -194,6 +234,66 @@ function createGarment() {
   hanger.add(right)
   group.add(hanger)
   return group
+}
+
+function createNotebookScene() {
+  const group = new THREE.Group()
+  const leather = mat(0x633820, 0.48, 0.08)
+  const paper = mat(0xf0e4cf, 0.92)
+  const ink = new THREE.MeshStandardMaterial({ color: 0x9a7657, roughness: 0.9, transparent: true, opacity: 1 })
+  const brass = mat(0xc18a4d, 0.32, 0.62)
+
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(3.12, 0.13, 2.28), leather)
+  cover.position.y = -0.08
+  cover.castShadow = true
+  group.add(cover)
+
+  const leftPage = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.05), paper)
+  leftPage.position.set(-0.73, 0.02, 0.105)
+  group.add(leftPage)
+  const rightPage = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.05), paper)
+  rightPage.position.set(0.73, 0.02, 0.105)
+  group.add(rightPage)
+
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.15, 24), brass)
+  spine.rotation.x = Math.PI / 2
+  spine.position.set(0, 0.02, 0.13)
+  group.add(spine)
+
+  const paperLines = new THREE.Group()
+  for (let page = 0; page < 2; page += 1) {
+    for (let row = 0; row < 7; row += 1) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.018, 0.012), ink)
+      line.position.set(page === 0 ? -0.73 : 0.73, 0.62 - row * 0.19, 0.125)
+      paperLines.add(line)
+    }
+  }
+  group.add(paperLines)
+
+  const diagram = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.018, 6, 40), brass)
+  diagram.position.set(-0.72, -0.55, 0.14)
+  group.add(diagram)
+
+  const digitalPanel = new THREE.Group()
+  digitalPanel.position.set(0.73, 0.02, 0.17)
+  digitalPanel.scale.setScalar(0.001)
+  const screenMaterial = new THREE.MeshStandardMaterial({
+    color: 0x21140e, roughness: 0.34, metalness: 0.12, transparent: true, opacity: 0,
+  })
+  digitalPanel.add(new THREE.Mesh(new THREE.PlaneGeometry(1.28, 1.88), screenMaterial))
+  const accentMaterial = new THREE.MeshStandardMaterial({ color: 0xd68a4f, transparent: true, opacity: 0 })
+  const lightMaterial = new THREE.MeshStandardMaterial({ color: 0xf1e3cd, transparent: true, opacity: 0 })
+  for (let i = 0; i < 5; i += 1) {
+    const line = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.045, 0.018), i === 0 ? accentMaterial : lightMaterial)
+    line.position.set(0, 0.58 - i * 0.25, 0.025)
+    digitalPanel.add(line)
+  }
+  const badge = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), accentMaterial)
+  badge.position.set(-0.43, -0.72, 0.03)
+  digitalPanel.add(badge)
+  group.add(digitalPanel)
+
+  return { group, digitalPanel, screenMaterial, accentMaterial, lightMaterial, paperLines, ink }
 }
 
 function createPaymentScene() {
@@ -301,6 +401,11 @@ export default function CinematicScene({ journeyRef }) {
     garment.scale.setScalar(mobile ? 0.82 : 1.05)
     scene.add(garment)
 
+    const notebook = createNotebookScene()
+    notebook.group.position.set(mobile ? 0 : 0.05, mobile ? -13.8 : -16.3, 0)
+    notebook.group.scale.setScalar(mobile ? 0.82 : 1)
+    scene.add(notebook.group)
+
     const payment = createPaymentScene()
     payment.position.set(mobile ? 0 : 0.05, mobile ? -15.7 : -18.1, 0)
     payment.scale.setScalar(mobile ? 0.82 : 1)
@@ -326,8 +431,17 @@ export default function CinematicScene({ journeyRef }) {
       const stitchCount = Math.floor(28 * sewingWindow)
       machine.stitches.children.forEach((stitch, i) => { stitch.visible = i < stitchCount })
       tape.rotation.z = p > 0.34 && p < 0.55 ? Math.sin(p * 18) * 0.12 : 0
-      garment.rotation.y = p > 0.55 && p < 0.76 ? Math.sin(p * 15) * 0.12 : 0
-      payment.rotation.y = p > 0.78 ? Math.sin(p * 12) * 0.08 : 0
+      garment.rotation.y = p > 0.55 && p < 0.68 ? Math.sin(p * 15) * 0.12 : 0
+
+      const paperToScreen = THREE.MathUtils.clamp((p - 0.7) / 0.13, 0, 1)
+      notebook.group.rotation.z = (1 - paperToScreen) * Math.sin(p * 10) * 0.035
+      notebook.digitalPanel.scale.setScalar(Math.max(0.001, paperToScreen))
+      notebook.screenMaterial.opacity = paperToScreen
+      notebook.accentMaterial.opacity = paperToScreen
+      notebook.lightMaterial.opacity = paperToScreen
+      notebook.ink.opacity = 1 - paperToScreen
+
+      payment.rotation.y = p > 0.84 ? Math.sin(p * 12) * 0.08 : 0
       render()
     }
 

@@ -11,7 +11,7 @@ const CREATIONS = [
     fabric: "Bazin Riche Teinté",
     time: "4 jours de confection",
     client: "Commande Mariage",
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=85&fit=crop",
+    image: "/tailor-tools.jpg",
     tag: "Haute Couture",
   },
   {
@@ -19,7 +19,7 @@ const CREATIONS = [
     fabric: "Laine Fine & Doublure Satin",
     time: "3 jours de confection",
     client: "Tenue Cérémonie",
-    image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=85&fit=crop",
+    image: "/tailor-table-craft.jpg",
     tag: "Coupe Moderne",
   },
   {
@@ -27,7 +27,7 @@ const CREATIONS = [
     fabric: "Soie & Dentelle Perlée",
     time: "2 jours de confection",
     client: "Robe de Soirée",
-    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=85&fit=crop",
+    image: "/tailor-workshop-full.jpg",
     tag: "Sur-Mesure",
   },
   {
@@ -35,7 +35,7 @@ const CREATIONS = [
     fabric: "Coton Égyptien Peigné",
     time: "24h en atelier",
     client: "Collection Urbaine",
-    image: "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=85&fit=crop",
+    image: "/sewing-machine-crop.jpg",
     tag: "Prêt-à-Porter",
   },
 ]

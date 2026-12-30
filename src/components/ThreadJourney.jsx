@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDown, ArrowRight, Scissors, Wallet, Ruler, Images } from 'lucide-react'
+import { ArrowDown, ArrowRight, Scissors, Wallet, Ruler, Images, BookOpen } from 'lucide-react'
 import { LOGIN_URL } from '../config/links'
 import { appScreen } from '../config/assets'
 import Hero from './Hero'
@@ -35,8 +35,20 @@ const ACTS = [
     side: 'right',
   },
   {
-    id: 'act-paiements',
+    id: 'act-carnet',
     number: '04',
+    label: 'Le carnet devient votre espace numérique',
+    title: 'Du carnet papier à une mémoire d’atelier toujours accessible.',
+    text: 'Les informations que vous notiez à la main prennent place dans Baarasobè : les mesures, les commandes et les références restent réunies.',
+    image: appScreen('dashboard_pro.jpg'),
+    imageAlt: 'Capture réelle du tableau de bord Baarasobè',
+    icon: BookOpen,
+    note: 'DU PAPIER À L’APPLICATION',
+    side: 'left',
+  },
+  {
+    id: 'act-paiements',
+    number: '05',
     label: 'Les paiements',
     title: 'Sachez ce qui a été payé et ce qu’il reste à encaisser.',
     text: 'Consultez les montants d’une commande, l’acompte enregistré et le solde restant dans le suivi de caisse.',
@@ -48,7 +60,7 @@ const ACTS = [
   },
   {
     id: 'act-client',
-    number: '05',
+    number: '06',
     label: 'Le client & les modèles',
     title: 'Gardez vos inspirations et facilitez la communication avec vos clients.',
     text: 'Retrouvez vos références de modèles et préparez un message WhatsApp à partager quand vous en avez besoin.',
