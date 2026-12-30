@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowRight, Ruler, ClipboardList, Wallet, MessageCircle, BookOpen, Scissors } from 'lucide-react'
 import { LOGIN_URL } from '../config/links'
 import { appScreen } from '../config/assets'
+import StitchScene from './StitchScene'
 import './film-journey.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -71,7 +72,10 @@ export default function FilmJourney({ onOpenDownload }) {
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray('.film-story__chapter')
       if (window.matchMedia('(min-width: 761px)').matches) {
+        const photos = panels.map((panel) => panel.querySelector('.film-story__photo img'))
         gsap.set(panels.slice(1), { autoAlpha: 0 })
+        gsap.set(photos, { scale: 1.055, filter: 'blur(7px)' })
+        gsap.set(photos[0], { scale: 1.015, filter: 'blur(0px)' })
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: story.current,
@@ -86,9 +90,11 @@ export default function FilmJourney({ onOpenDownload }) {
           if (index === 0) {
             timeline.fromTo(panel.querySelector('.film-story__copy'), { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0)
           } else {
-            timeline.to(panels[index - 1], { autoAlpha: 0, duration: 0.45 }, '+=0.1')
-            timeline.fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55 }, '<')
-            timeline.fromTo(panel.querySelector('.film-story__copy'), { y: 42 }, { y: 0, duration: 0.65 }, '<')
+            timeline.to(panels[index - 1], { autoAlpha: 0, duration: 0.62 }, '+=0.08')
+            timeline.to(photos[index - 1], { scale: 1.035, filter: 'blur(7px)', duration: 0.62 }, '<')
+            timeline.fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.68 }, '<')
+            timeline.fromTo(photos[index], { scale: 1.06, filter: 'blur(8px)' }, { scale: 1.015, filter: 'blur(0px)', duration: 0.82, ease: 'power2.out' }, '<')
+            timeline.fromTo(panel.querySelector('.film-story__copy'), { y: 42, autoAlpha: 0.7 }, { y: 0, autoAlpha: 1, duration: 0.65 }, '<')
           }
         })
       } else {
@@ -133,6 +139,16 @@ export default function FilmJourney({ onOpenDownload }) {
 
       <section className="film-story" ref={story} aria-label="Parcours dans les fonctionnalités de Baarasobè">
         {chapters.map((chapter, index) => <StoryChapter key={chapter.id} chapter={chapter} index={index}/>)}
+      </section>
+
+      <section className="film-machine" aria-label="La machine à coudre en trois dimensions">
+        <div className="film-machine__copy">
+          <p className="film-section-index">AU CŒUR DU GESTE</p>
+          <h2>La précision du geste, jusque dans les détails.</h2>
+          <p>Une machine de couture prend forme en trois dimensions. Faites défiler la page pour en découvrir les volumes sous un autre angle.</p>
+          <span className="film-machine__note">MODÈLE 3D · SCÈNE ANIMÉE AU SCROLL</span>
+        </div>
+        <StitchScene />
       </section>
 
       <section className="film-product" id="features">
