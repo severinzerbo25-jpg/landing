@@ -4,9 +4,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowRight, Ruler, ClipboardList, Wallet, MessageCircle, BookOpen, Scissors } from 'lucide-react'
 import { LOGIN_URL } from '../config/links'
 import { appScreen } from '../config/assets'
-import ThreadScene from './ThreadScene'
+import ImmersiveStory from './ImmersiveStory'
 import './film-journey.css'
 import './cinematic-media.css'
+import './immersive-story.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -49,41 +50,6 @@ const media = {
   ],
 }
 
-function StoryChapter({ chapter, index }) {
-  const Icon = chapter.icon
-  return (
-    <article className="film-story__chapter" data-chapter={index}>
-      <div className="film-story__photo">
-        <video
-          data-film-video
-          data-video-index={index + 1}
-          src={chapter.src}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={chapter.alt}
-        />
-        <div className="film-story__photo-shade" />
-      </div>
-      {index === 1 && (
-        <div className="film-paper-note" aria-hidden="true">
-          <span>FICHE CLIENT</span>
-          <strong>Mensurations</strong>
-          <i>Poitrine · Taille · Longueur</i>
-          <i>Commande · Acompte · Livraison</i>
-          <small>Ne perdez plus le fil.</small>
-        </div>
-      )}
-      <div className="film-story__copy">
-        <p className="film-story__eyebrow"><span>{chapter.number}</span>{chapter.eyebrow}</p>
-        <h2>{chapter.title}</h2>
-        <p className="film-story__description">{chapter.copy}</p>
-        <div className="film-story__signature"><Icon size={16} strokeWidth={1.7}/><span>BAARASOBÈ · L’ATELIER MIEUX ORGANISÉ</span></div>
-      </div>
-    </article>
-  )
-}
 
 export default function FilmJourney({ onOpenDownload }) {
   const root = useRef(null)
@@ -215,18 +181,7 @@ export default function FilmJourney({ onOpenDownload }) {
         <p>Un carnet, des feuilles, des photos dans le téléphone… Baarasobè rassemble ces repères pour vous aider à suivre votre travail.</p>
       </section>
 
-      <section className="film-story" ref={story} aria-label="Le métier de tailleur au Ghana et la solution Baarasobè">
-        {media.chapters.map((chapter, index) => <StoryChapter key={chapter.id} chapter={chapter} index={index}/>)}
-      </section>
-
-      <section className="film-fabric" aria-label="Une scène 3D de tissu et de fil">
-        <div className="film-fabric__copy">
-          <p className="film-section-index">LE FIL DE VOTRE ACTIVITÉ</p>
-          <h2>Un atelier en mouvement. Une organisation qui suit le rythme.</h2>
-          <p>Le tissu, le fil et les gestes du métier inspirent une scène 3D vivante — sans remplacer la réalité des artisans.</p>
-        </div>
-        <ThreadScene />
-      </section>
+      <ImmersiveStory chapters={media.chapters} />
 
       <section className="film-product" id="features">
         <div className="film-product__copy">
