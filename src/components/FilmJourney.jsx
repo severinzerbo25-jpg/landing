@@ -4,54 +4,77 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowRight, Ruler, ClipboardList, Wallet, MessageCircle, BookOpen, Scissors } from 'lucide-react'
 import { LOGIN_URL } from '../config/links'
 import { appScreen } from '../config/assets'
-import StitchScene from './StitchScene'
+import ThreadScene from './ThreadScene'
 import './film-journey.css'
+import './cinematic-media.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const chapters = [
-  {
-    id: 'act-measures', number: '01', eyebrow: 'LA MÉMOIRE DE L’ATELIER',
-    title: 'Une mesure oubliée peut coûter une commande.',
-    copy: 'Retrouvez les mensurations de chaque client sans chercher dans plusieurs cahiers ou feuilles volantes.',
-    image: 'https://images.pexels.com/photos/6461072/pexels-photo-6461072.jpeg?auto=compress&cs=tinysrgb&w=2200',
-    alt: 'Un tailleur prend les mesures d’un vêtement dans son atelier.',
-    icon: Ruler,
-  },
-  {
-    id: 'act-orders', number: '02', eyebrow: 'LE RYTHME DES COMMANDES',
-    title: 'Du premier essayage jusqu’au jour de la remise.',
-    copy: 'Visualisez les commandes à traiter, celles en cours et celles qui sont prêtes. Les échéances restent visibles.',
-    image: 'https://images.pexels.com/photos/13206031/pexels-photo-13206031.jpeg?auto=compress&cs=tinysrgb&w=2200',
-    alt: 'Gros plan sur les mains d’un artisan qui coud un tissu à la machine.',
-    icon: ClipboardList,
-  },
-  {
-    id: 'act-payments', number: '03', eyebrow: 'LES COMPTES DE L’ATELIER',
-    title: 'Les acomptes et les soldes, au même endroit.',
-    copy: 'Consultez ce qui a été encaissé et ce qu’il reste à recevoir pour chaque commande.',
-    image: 'https://images.pexels.com/photos/11597971/pexels-photo-11597971.jpeg?auto=compress&cs=tinysrgb&w=2200',
-    alt: 'Deux tailleurs travaillent ensemble dans un atelier de couture.',
-    icon: Wallet,
-  },
-  {
-    id: 'act-memory', number: '04', eyebrow: 'TOUT CE QUI FAIT VOTRE SAVOIR-FAIRE',
-    title: 'Vos modèles, vos clients, vos échanges.',
-    copy: 'Gardez les références de vos créations et retrouvez les informations utiles pour échanger avec vos clients.',
-    image: 'https://images.pexels.com/photos/40731053/pexels-photo-40731053.jpeg?auto=compress&cs=tinysrgb&w=2200',
-    alt: 'Des artisans manipulent des tissus colorés dans un atelier.',
-    icon: BookOpen,
-  },
-]
+const media = {
+  hero: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tailor_24.webm',
+  chapters: [
+    {
+      id: 'act-craft',
+      number: '01',
+      eyebrow: 'LE SAVOIR-FAIRE AFRICAIN',
+      title: 'Chaque création commence par un geste juste.',
+      copy: 'Dans les ateliers de couture d’Accra, le tissu prend forme entre les mains de celles et ceux qui maîtrisent leur métier.',
+      src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tailor_19.webm',
+      alt: 'Un tailleur ghanéen découpe du tissu dans son atelier à Accra Newtown.',
+      credit: 'Tailor 19 · daSupremo',
+      icon: Scissors,
+    },
+    {
+      id: 'act-memory',
+      number: '02',
+      eyebrow: 'LA MÉMOIRE DE L’ATELIER',
+      title: 'Le talent ne devrait pas dépendre d’un carnet égaré.',
+      copy: 'Mesures, modèles, commandes, acomptes : quand les informations sont dispersées, le suivi devient plus difficile.',
+      src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tailor_17.webm',
+      alt: 'Un tailleur ghanéen mesure du tissu dans son atelier à Accra Newtown.',
+      credit: 'Tailor 17 · daSupremo',
+      icon: BookOpen,
+    },
+    {
+      id: 'act-solution',
+      number: '03',
+      eyebrow: 'LE FIL RESTE ENTRE VOS MAINS',
+      title: 'Votre savoir-faire mérite une organisation à sa hauteur.',
+      copy: 'Baarasobè rassemble les mensurations, les commandes, les paiements et les références de vos créations dans un seul espace.',
+      src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tailor_6.webm',
+      alt: 'Un tailleur ghanéen coud un vêtement dans son atelier à Accra Newtown.',
+      credit: 'Tailor 6 · daSupremo',
+      icon: Ruler,
+    },
+  ],
+}
 
 function StoryChapter({ chapter, index }) {
   const Icon = chapter.icon
   return (
     <article className="film-story__chapter" data-chapter={index}>
       <div className="film-story__photo">
-        <img src={chapter.image} alt={chapter.alt} loading="lazy" decoding="async" />
+        <video
+          data-film-video
+          data-video-index={index + 1}
+          src={chapter.src}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={chapter.alt}
+        />
         <div className="film-story__photo-shade" />
       </div>
+      {index === 1 && (
+        <div className="film-paper-note" aria-hidden="true">
+          <span>FICHE CLIENT</span>
+          <strong>Mensurations</strong>
+          <i>Poitrine · Taille · Longueur</i>
+          <i>Commande · Acompte · Livraison</i>
+          <small>Ne perdez plus le fil.</small>
+        </div>
+      )}
       <div className="film-story__copy">
         <p className="film-story__eyebrow"><span>{chapter.number}</span>{chapter.eyebrow}</p>
         <h2>{chapter.title}</h2>
@@ -68,11 +91,39 @@ export default function FilmJourney({ onOpenDownload }) {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return undefined
+    const scope = root.current
+    if (!scope) return undefined
+
+    const videos = Array.from(scope.querySelectorAll('[data-film-video]'))
+    const activateVideo = (index) => {
+      videos.forEach((video, videoIndex) => {
+        if (videoIndex === index) {
+          const playPromise = video.play()
+          playPromise?.catch?.(() => {})
+        } else {
+          video.pause()
+        }
+      })
+    }
+    activateVideo(0)
+
+    if (reduced) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Number(entry.target.dataset.videoIndex)
+            if (Number.isFinite(index)) activateVideo(index)
+          }
+        })
+      }, { threshold: 0.55 })
+      videos.slice(1).forEach((video) => observer.observe(video.closest('.film-story__chapter')))
+      return () => observer.disconnect()
+    }
+
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray('.film-story__chapter')
       if (window.matchMedia('(min-width: 761px)').matches) {
-        const photos = panels.map((panel) => panel.querySelector('.film-story__photo img'))
+        const photos = panels.map((panel) => panel.querySelector('.film-story__photo video'))
         gsap.set(panels.slice(1), { autoAlpha: 0 })
         gsap.set(photos, { scale: 1.055, filter: 'blur(7px)' })
         gsap.set(photos[0], { scale: 1.015, filter: 'blur(0px)' })
@@ -84,6 +135,11 @@ export default function FilmJourney({ onOpenDownload }) {
             pin: true,
             scrub: 0.8,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const chapterIndex = Math.min(panels.length - 1, Math.floor(self.progress() * panels.length))
+              activateVideo(chapterIndex + 1)
+            },
+            onLeaveBack: () => activateVideo(0),
           },
         })
         panels.forEach((panel, index) => {
@@ -98,10 +154,18 @@ export default function FilmJourney({ onOpenDownload }) {
           }
         })
       } else {
-        panels.forEach((panel) => {
+        panels.forEach((panel, index) => {
           gsap.fromTo(panel.querySelector('.film-story__copy'), { y: 28, autoAlpha: 0.5 }, {
             y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out',
             scrollTrigger: { trigger: panel, start: 'top 78%', end: 'top 30%', scrub: 0.5 },
+          })
+          ScrollTrigger.create({
+            trigger: panel,
+            start: 'top 58%',
+            end: 'bottom 42%',
+            onEnter: () => activateVideo(index + 1),
+            onEnterBack: () => activateVideo(index + 1),
+            onLeaveBack: () => activateVideo(index === 0 ? 0 : index),
           })
         })
       }
@@ -110,13 +174,27 @@ export default function FilmJourney({ onOpenDownload }) {
         scrollTrigger: { trigger: '.film-features', start: 'top 72%' },
       })
     }, root)
-    return () => ctx.revert()
+    return () => {
+      ctx.revert()
+      videos.forEach((video) => video.pause())
+    }
   }, [])
 
   return (
     <main ref={root} className="film-journey">
       <section className="film-hero" id="hero">
-        <img className="film-hero__image" src="https://images.pexels.com/photos/11645428/pexels-photo-11645428.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Un tailleur africain travaille à sa machine dans son atelier." fetchPriority="high" />
+        <video
+          className="film-hero__image"
+          data-film-video
+          data-video-index="0"
+          src={media.hero}
+          muted
+          loop
+          autoPlay
+          playsInline
+          preload="auto"
+          aria-label="Un tailleur ghanéen travaille dans un atelier de couture à Accra."
+        />
         <div className="film-hero__veil" />
         <div className="film-hero__content">
           <p className="film-hero__overline"><Scissors size={15}/> UN OUTIL PENSÉ POUR LES ATELIERS DE COUTURE</p>
@@ -137,18 +215,17 @@ export default function FilmJourney({ onOpenDownload }) {
         <p>Un carnet, des feuilles, des photos dans le téléphone… Baarasobè rassemble ces repères pour vous aider à suivre votre travail.</p>
       </section>
 
-      <section className="film-story" ref={story} aria-label="Parcours dans les fonctionnalités de Baarasobè">
-        {chapters.map((chapter, index) => <StoryChapter key={chapter.id} chapter={chapter} index={index}/>)}
+      <section className="film-story" ref={story} aria-label="Le métier de tailleur au Ghana et la solution Baarasobè">
+        {media.chapters.map((chapter, index) => <StoryChapter key={chapter.id} chapter={chapter} index={index}/>)}
       </section>
 
-      <section className="film-machine" aria-label="La machine à coudre en trois dimensions">
-        <div className="film-machine__copy">
-          <p className="film-section-index">AU CŒUR DU GESTE</p>
-          <h2>La précision du geste, jusque dans les détails.</h2>
-          <p>Une machine de couture prend forme en trois dimensions. Faites défiler la page pour en découvrir les volumes sous un autre angle.</p>
-          <span className="film-machine__note">MODÈLE 3D · SCÈNE ANIMÉE AU SCROLL</span>
+      <section className="film-fabric" aria-label="Une scène 3D de tissu et de fil">
+        <div className="film-fabric__copy">
+          <p className="film-section-index">LE FIL DE VOTRE ACTIVITÉ</p>
+          <h2>Un atelier en mouvement. Une organisation qui suit le rythme.</h2>
+          <p>Le tissu, le fil et les gestes du métier inspirent une scène 3D vivante — sans remplacer la réalité des artisans.</p>
         </div>
-        <StitchScene />
+        <ThreadScene />
       </section>
 
       <section className="film-product" id="features">
@@ -183,6 +260,7 @@ export default function FilmJourney({ onOpenDownload }) {
         <h2>Concentrez-vous sur la couture. Baarasobè vous aide à garder le fil.</h2>
         <a href={LOGIN_URL} className="film-button film-button--primary">Commencer maintenant <ArrowRight size={17}/></a>
         <button type="button" onClick={onOpenDownload} className="film-finale__download">Télécharger l’application</button>
+        <p className="film-credits">Images vidéo : daSupremo, Ghana, 2024 · Licence CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">Conditions de réutilisation</a></p>
       </section>
     </main>
   )
